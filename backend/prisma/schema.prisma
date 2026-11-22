@@ -1,0 +1,78 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum role {
+  user
+  admin
+}
+
+enum status {
+  active
+  inactive
+}
+
+enum session_status {
+  active
+  revoked
+}
+
+model user {
+  sub       String   @id @default(cuid())
+  fname     String
+  lname     String
+  email     String   @unique
+  password  String
+  role      role     @default(user)
+  status    status   @default(active)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  auth_sessions auth_sessions[]
+
+  @@index([status])
+}
+
+// ผู้ใช้กำลัง Login อยู่ในระบบจาก Session ไหนบ้าง
+// เช่น User คนหนึ่ง Login 2 อุปกรณ์
+model auth_sessions {
+  id           String         @id @default(uuid())
+  user_sub     String
+  status       session_status @default(active)
+  device_name  String?
+  user_agent   String?  
+  ip_address   String? 
+  expires_at   DateTime
+  revoked_at   DateTime?
+  created_at   DateTime      @default(now())
+  last_used_at DateTime?
+
+  user user @relation(fields: [user_sub], references: [sub], onDelete: Cascade)
+  refresh_tokens refresh_tokens[]
+
+  @@index([user_sub])
+  @@index([status])
+  @@index([expires_at])
+}
+
+// เก็บข้อมูล Refresh Token ที่ระบบออกให้ในแต่ละ Session
+model refresh_tokens {
+  id         String    @id @default(uuid())
+  session_id String
+  token_hash String    @unique
+  expires_at DateTime
+  used_at    DateTime?
+  revoked_at DateTime?
+  created_at DateTime  @default(now())
+
+  session auth_sessions @relation(fields: [session_id], references: [id], onDelete: Cascade)
+
+  @@index([session_id])
+  @@index([expires_at])
+  @@index([used_at])
+}
