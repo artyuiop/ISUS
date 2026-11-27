@@ -1,0 +1,11 @@
+name: BaseUrl
+variables:
+  - name: BaseUrl
+    value: http://localhost:5555
+    description: "Backend API Base URL"
+  - name: token
+    value: ""
+    description: "JWT Access Token"
+  - name: categoryId
+    value: ""
+    description: "Sample Category ID"

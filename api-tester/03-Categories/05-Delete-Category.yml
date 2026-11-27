@@ -1,0 +1,19 @@
+info:
+  name: Delete Category (Soft Delete)
+  type: http
+  seq: 5
+
+http:
+  method: DELETE
+  url: "{{BaseUrl}}/categories/{{categoryId}}"
+  auth:
+    type: bearer
+    bearer:
+      token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

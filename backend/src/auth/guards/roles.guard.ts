@@ -33,10 +33,12 @@ export class RolesGuard implements CanActivate {
 
     const user = request.user;
 
+
     // ไม่พบ User หรือ Role ไม่ตรงกับที่กำหนด
     if (!user || !requiredRoles.includes(user.role)) {
       throw new ForbiddenException('คุณไม่มีสิทธิ์เข้าถึง');
     }
+    
 
     return true;
   }

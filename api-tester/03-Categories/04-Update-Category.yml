@@ -1,0 +1,29 @@
+info:
+  name: Update Category
+  type: http
+  seq: 4
+
+http:
+  method: PATCH
+  url: "{{BaseUrl}}/categories/{{categoryId}}"
+  headers:
+    - name: Content-Type
+      value: application/json
+  auth:
+    type: bearer
+    bearer:
+      token: "{{token}}"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Electronic Gadgets",
+        "description": "Updated electronic devices and accessories"
+      }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
